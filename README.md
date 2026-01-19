@@ -1,4 +1,4 @@
-# 🎬 CinemaS
+# 🎬 CinemaSa
 
 **CinemaS** là ứng dụng web **ASP.NET Core MVC (.NET 9)** phục vụ **đặt vé xem phim**, **gọi combo/snack**, và **quản lý thành viên/điểm thưởng**. Hệ thống sử dụng **ASP.NET Identity** để xác thực & phân quyền, tích hợp **VNPAY** cho thanh toán, và cung cấp **cổng quản trị** để vận hành dữ liệu rạp, phim, suất chiếu, giá vé, khuyến mãi.
 

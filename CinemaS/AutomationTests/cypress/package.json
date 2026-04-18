@@ -1,0 +1,21 @@
+{
+  "name": "cinemas-blackbox-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress black-box automation for CinemaS",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:open:all": "cypress open --e2e",
+    "cy:open:bva-ui": "cypress open --e2e --config specPattern=e2e/bva.ui.cy.js",
+    "cy:open:slow": "cypress open --env stepDelayMs=500,finalHoldMs=1200,finalSuiteHoldMs=2500",
+    "cy:run": "cypress run --spec \"e2e/blackbox.cy.js\"",
+    "cy:run:slow": "cypress run --spec \"e2e/blackbox.cy.js\" --env stepDelayMs=500,finalHoldMs=1200,finalSuiteHoldMs=2500",
+    "cy:run:bva-ui": "cypress run --spec \"e2e/bva.ui.cy.js\"",
+    "cy:run:bva-ui:slow": "cypress run --spec \"e2e/bva.ui.cy.js\" --env stepDelayMs=500,finalHoldMs=1200,finalSuiteHoldMs=2500",
+    "cy:run:all": "cypress run --spec \"e2e/blackbox.cy.js,e2e/bva.ui.cy.js\"",
+    "cy:run:all:slow": "cypress run --spec \"e2e/blackbox.cy.js,e2e/bva.ui.cy.js\" --env stepDelayMs=500,finalHoldMs=1200,finalSuiteHoldMs=2500"
+  },
+  "devDependencies": {
+    "cypress": "^14.5.1"
+  }
+}

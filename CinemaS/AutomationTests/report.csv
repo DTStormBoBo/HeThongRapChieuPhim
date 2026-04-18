@@ -1,0 +1,30 @@
+Test Case ID,Chức năng,Mô tả,Dữ liệu vào,KQ mong đợi,KQ thực tế,Trạng thái
+BB-BVA-01,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-01][UI] Chọn 1 ghế trống hợp lệ,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-02,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-02][UI] Chọn số ghế trống n = A,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-03,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-03][UI] Chọn 2 ghế trống hợp lệ,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-04,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-04][UI] Chọn số ghế trống n = A-1,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-05,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-05][UI] Không chọn ghế n = 0,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-06,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng ghế [BB-BVA-06][UI] Thử chọn số ghế lớn hơn tổng ghế trống (A+1),N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-07,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-07][UI] Chọn snack với số lượng = 1,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-08,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-08][UI] Chọn snack với số lượng = 10,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-09,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-09][UI] Chọn snack với số lượng = 2,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-10,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-10][UI] Chọn snack với số lượng = 9,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-11,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-11][UI] Chọn snack với số lượng = 0,N/A,N/A,Đúng như mong đợi,Pass
+BB-BVA-12,Cypress,CinemaS Black-box - BVA bổ sung (UI) Biên số lượng snack [BB-BVA-12][UI] Chọn snack với số lượng = 11 thì báo lỗi,N/A,N/A,Đúng như mong đợi,Pass
+BB-DT-01,Áp mã giảm giá,Áp mã với invoice không tồn tại,"invoiceId = INVALID, code = ABCD",Hệ thống từ chối và báo không tìm thấy hóa đơn.,"Hệ thống trả success=false, message=Không tìm thấy hóa đơn.",Pass
+BB-DT-02,Áp mã giảm giá,Áp mã cho hóa đơn đã thanh toán,"invoiceId = paidInvoiceId, code = ABCD",Hệ thống từ chối vì hóa đơn đã thanh toán.,"Hệ thống trả success=false, message=Hóa đơn đã thanh toán.",Pass
+BB-DT-03,Áp mã giảm giá,Áp mã cho hóa đơn không thuộc quyền người dùng hiện tại,"invoiceId = otherUserInvoiceId, code = ABCD",Hệ thống từ chối vì không có quyền áp dụng mã.,"Hệ thống trả success=false, message=Không có quyền áp dụng mã cho hóa đơn này.",Pass
+BB-DT-04,Áp mã giảm giá,Áp mã khuyến mãi không tồn tại,"invoiceId = pendingInvoiceId, code = invalidPromoCode",Hệ thống từ chối và báo mã khuyến mãi không tồn tại.,"Hệ thống trả success=false, message=Mã khuyến mãi không tồn tại.",Pass
+BB-DT-05,Áp mã giảm giá,Áp mã khuyến mãi đã hết hạn,"invoiceId = pendingInvoiceId, code = expiredPromoCode",Hệ thống từ chối và báo mã khuyến mãi đã hết hạn.,"Hệ thống trả success=false, message=Mã khuyến mãi đã hết hạn.",Pass
+BB-DT-06,Áp mã giảm giá,Áp mã khuyến mãi hợp lệ cho hóa đơn pending,"invoiceId = pendingInvoiceId, code = validPromoCode",Hệ thống áp mã thành công và số tiền phải trả giảm hợp lệ.,"Hệ thống trả success=true, message=Áp dụng mã khuyến mãi thành công., payableAmount <= originalAmount.",Pass
+BB-EP-01,Đăng nhập,Nhập email và mật khẩu hợp lệ rồi bấm Đăng nhập,Nhập email hợp lệ và mật khẩu hợp lệ rồi bấm Đăng nhập,Hệ thống đăng nhập thành công và điều hướng sang Home hoặc Admin,"Đăng nhập thành công, điều hướng tới https://localhost:7224/Admin/Index",Pass
+BB-EP-02,Đăng nhập,Nhập email không tồn tại rồi bấm Đăng nhập,Nhập email không tồn tại và mật khẩu bất kỳ rồi bấm Đăng nhập,Hệ thống hiển thị thông báo Không tìm thấy tài khoản,Hiển thị đúng thông báo: Không tìm thấy tài khoản.,Pass
+BB-EP-03,Đăng nhập,Nhập đúng email nhưng mật khẩu sai rồi bấm Đăng nhập,Nhập email hợp lệ nhưng mật khẩu sai rồi bấm Đăng nhập,Hệ thống hiển thị thông báo Sai mật khẩu,Hiển thị đúng thông báo: Sai mật khẩu.,Pass
+BB-EP-04,Đăng nhập,Để trống email và submit,"{""email"":"""",""password"":""AnyPassword123!""}",email OR required,Đúng như mong đợi,Pass
+BB-EP-05,Đăng nhập,Để trống mật khẩu và submit,"{""email"":""user@test.com"",""password"":""""}",password OR required,Đúng như mong đợi,Pass
+BB-EP-06,Đăng nhập,Nhập email sai định dạng và submit,"{""email"":""usertest"",""password"":""AnyPassword123!""}",email OR valid,Đúng như mong đợi,Pass
+BB-ST-01,Thanh toán VNPay,Gọi API Payment/Create với hóa đơn pending hợp lệ,Tạo hóa đơn pending rồi gọi Payment/Create,Hệ thống trả về liên kết thanh toán VNPay hợp lệ,Tạo liên kết thanh toán thành công cho hóa đơn INV0001_04h29m18042026,Pass
+BB-ST-02,Thanh toán VNPay,Gọi ReturnVnPay với chữ ký hợp lệ và mã phản hồi thành công,Callback VNPay hợp lệ với mã thành công,Hóa đơn được chuyển trạng thái đã thanh toán,"Callback thành công, hóa đơn INV0001_04h29m18042026 đã chuyển sang trạng thái đã thanh toán",Pass
+BB-ST-03,Thanh toán VNPay,Gọi ReturnVnPay với chữ ký không hợp lệ,Callback VNPay với chữ ký không hợp lệ,Hóa đơn không bị chuyển sang trạng thái đã thanh toán,Callback sai chữ ký không làm hóa đơn INV0001_04h29m18042026 chuyển sang đã thanh toán,Pass
+BB-ST-04,Thanh toán VNPay,Gọi ReturnVnPay với chữ ký hợp lệ nhưng mã phản hồi thất bại,Callback VNPay hợp lệ nhưng mã phản hồi thất bại,Hóa đơn không bị chuyển sang trạng thái đã thanh toán,Callback thất bại không làm hóa đơn INV0001_04h29m18042026 chuyển sang đã thanh toán,Pass
+BB-ST-05,Thanh toán VNPay,"Sau callback thành công, thử áp mã khuyến mãi vào hóa đơn đã thanh toán",Dùng hóa đơn đã thanh toán và gọi ApplyPromotion,Hệ thống từ chối với thông báo hóa đơn đã thanh toán,Hệ thống từ chối áp mã khuyến mãi cho hóa đơn INV0001_04h29m18042026 đã thanh toán,Pass

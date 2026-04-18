@@ -1,0 +1,69 @@
+{
+  "loginPath": "/Identity/Account/Login",
+  "credentials": {
+    "validEmail": "admin@cinemas.local",
+    "validPassword": "Admin@123",
+    "nonExistentEmail": "notexist@x.com",
+    "wrongPassword": "SaiMK123"
+  },
+  "loginCases": [
+    {
+      "id": "BB-EP-01",
+      "feature": "Đăng nhập",
+      "title": "Đăng nhập thành công với email và mật khẩu hợp lệ",
+      "description": "Nhập email và mật khẩu hợp lệ rồi bấm Đăng nhập",
+      "input": {
+        "emailCredentialKey": "validEmail",
+        "passwordCredentialKey": "validPassword"
+      },
+      "expected": {
+        "type": "redirect",
+        "urlIncludesAny": [
+          "/home",
+          "/admin"
+        ]
+      },
+      "report": {
+        "inputText": "Nhập email hợp lệ và mật khẩu hợp lệ rồi bấm Đăng nhập",
+        "expectedText": "Hệ thống đăng nhập thành công và điều hướng sang Home hoặc Admin"
+      }
+    },
+    {
+      "id": "BB-EP-02",
+      "feature": "Đăng nhập",
+      "title": "Báo lỗi khi email không tồn tại",
+      "description": "Nhập email không tồn tại rồi bấm Đăng nhập",
+      "input": {
+        "emailCredentialKey": "nonExistentEmail",
+        "passwordCredentialKey": "validPassword"
+      },
+      "expected": {
+        "type": "inline_error",
+        "messageIncludes": "Không tìm thấy tài khoản."
+      },
+      "report": {
+        "inputText": "Nhập email không tồn tại và mật khẩu bất kỳ rồi bấm Đăng nhập",
+        "expectedText": "Hệ thống hiển thị thông báo Không tìm thấy tài khoản"
+      }
+    },
+    {
+      "id": "BB-EP-03",
+      "feature": "Đăng nhập",
+      "title": "Báo lỗi khi nhập sai mật khẩu",
+      "description": "Nhập đúng email nhưng mật khẩu sai rồi bấm Đăng nhập",
+      "input": {
+        "emailCredentialKey": "validEmail",
+        "passwordCredentialKey": "wrongPassword"
+      },
+      "expected": {
+        "type": "inline_error",
+        "messageIncludes": "Sai mật khẩu.",
+        "rejectIfContains": "Không tìm thấy tài khoản."
+      },
+      "report": {
+        "inputText": "Nhập email hợp lệ nhưng mật khẩu sai rồi bấm Đăng nhập",
+        "expectedText": "Hệ thống hiển thị thông báo Sai mật khẩu"
+      }
+    }
+  ]
+}

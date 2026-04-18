@@ -7,7 +7,6 @@ using CinemaS.VNPAY;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
-using CinemaS.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

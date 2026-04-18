@@ -1,0 +1,13 @@
+Test Case ID,Chức năng,Mô tả,Dữ liệu vào,KQ mong đợi,KQ thực tế,Trạng thái
+TC_AUTO_01,Đăng nhập người dùng,Đăng nhập thành công với tài khoản hợp lệ,"Email=user1@cinemas.local; Password=User@123",Điều hướng vào trang chủ sau đăng nhập,Chưa thực thi,Not Run
+TC_AUTO_02,Đăng nhập người dùng,Đăng nhập thất bại khi sai mật khẩu,"Email=user1@cinemas.local; Password=SaiMatKhau",Hiển thị thông báo sai thông tin đăng nhập và vẫn ở trang login,Chưa thực thi,Not Run
+TC_AUTO_03,Xem danh sách phim,Truy cập trang chủ hiển thị danh sách phim đang chiếu,"URL=/Home/Index",Có ít nhất 1 thẻ phim hoặc liên kết chi tiết phim hiển thị,Chưa thực thi,Not Run
+TC_AUTO_04,Xem chi tiết phim,Mở trang chi tiết phim với mã phim hợp lệ,"MOVIE_ID=MOV0001",Trang chi tiết hiển thị tiêu đề phim và khu vực trailer,Chưa thực thi,Not Run
+TC_AUTO_05,Xem chi tiết phim,Mở trang chi tiết với mã phim không tồn tại,"MOVIE_ID=INVALID_ID",Hệ thống trả NotFound hoặc trang lỗi phù hợp,Chưa thực thi,Not Run
+TC_AUTO_06,Chọn ghế theo suất chiếu,Đăng nhập và truy cập màn chọn ghế với suất chiếu hợp lệ,"SHOWTIME_ID=ST0001",Hiển thị sơ đồ ghế và thông tin suất chiếu,Chưa thực thi,Not Run
+TC_AUTO_07,Chọn ghế theo suất chiếu,Chọn 1 ghế còn trống,"SHOWTIME_ID=ST0001; Seat=Ghế Available đầu tiên",Ghế được đánh dấu đã chọn và danh sách ghế chọn cập nhật,Chưa thực thi,Not Run
+TC_AUTO_08,Áp mã khuyến mãi,Áp mã giảm giá hợp lệ trên hóa đơn chờ thanh toán,"InvoiceId=INV_PENDING_01; PROMO_CODE=SALE10",Hiển thị áp mã thành công và số tiền phải trả giảm đúng,Chưa thực thi,Not Run
+TC_AUTO_09,Áp mã khuyến mãi,Áp mã giảm giá không hợp lệ,"InvoiceId=INV_PENDING_01; PROMO_CODE=INVALID",Hiển thị thông báo mã không hợp lệ và không đổi số tiền,Chưa thực thi,Not Run
+TC_AUTO_10,Thanh toán VNPay,Tạo URL thanh toán VNPay cho hóa đơn hợp lệ,"InvoiceId=INV_PENDING_01",API tạo thanh toán trả về success=true và có paymentUrl,Chưa thực thi,Not Run
+TC_AUTO_11,Lịch sử thanh toán,Người dùng đã đăng nhập truy cập lịch sử thanh toán,"URL=/Payment/History",Hiển thị tiêu đề lịch sử đặt vé/thanh toán và danh sách hóa đơn (hoặc trạng thái rỗng),Chưa thực thi,Not Run
+TC_AUTO_12,Phân quyền hóa đơn,Người dùng A thử thao tác hóa đơn của người dùng B,"UserA; InvoiceId của UserB",Hệ thống từ chối thao tác và trả thông báo không có quyền,Chưa thực thi,Not Run

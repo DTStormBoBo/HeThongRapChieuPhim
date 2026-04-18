@@ -1,0 +1,60 @@
+{
+  "loginPath": "/Identity/Account/Login",
+  "selectors": {
+    "email": [
+      "input[name='Input.Email']",
+      "#Input_Email",
+      "input[type='email']"
+    ],
+    "password": [
+      "input[name='Input.Password']",
+      "#Input_Password",
+      "input[type='password']"
+    ],
+    "submit": [
+      "button[type='submit']",
+      "button.btn-primary"
+    ]
+  },
+  "loginCases": [
+    {
+      "id": "BB-EP-04",
+      "feature": "Đăng nhập",
+      "description": "Để trống email và submit",
+      "input": {
+        "email": "",
+        "password": "AnyPassword123!"
+      },
+      "expectedTextCandidates": [
+        "email",
+        "required"
+      ]
+    },
+    {
+      "id": "BB-EP-05",
+      "feature": "Đăng nhập",
+      "description": "Để trống mật khẩu và submit",
+      "input": {
+        "email": "user@test.com",
+        "password": ""
+      },
+      "expectedTextCandidates": [
+        "password",
+        "required"
+      ]
+    },
+    {
+      "id": "BB-EP-06",
+      "feature": "Đăng nhập",
+      "description": "Nhập email sai định dạng và submit",
+      "input": {
+        "email": "usertest",
+        "password": "AnyPassword123!"
+      },
+      "expectedTextCandidates": [
+        "email",
+        "valid"
+      ]
+    }
+  ]
+}

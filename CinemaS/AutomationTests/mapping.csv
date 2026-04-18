@@ -1,0 +1,24 @@
+TestCaseId,Tool,Module,Technique,OwnerStatus
+BB-EP-01,Selenium,Đăng nhập,Phân lớp tương đương,Implemented
+BB-EP-02,Selenium,Đăng nhập,Phân lớp tương đương,Implemented
+BB-EP-03,Selenium,Đăng nhập,Phân lớp tương đương,Implemented
+BB-EP-04,Cypress,Đăng nhập,Phân lớp tương đương,Implemented
+BB-EP-05,Cypress,Đăng nhập,Phân lớp tương đương,Implemented
+BB-EP-06,Cypress,Đăng nhập,Phân lớp tương đương,Implemented
+BB-BVA-01,Cypress,BookSeats,Giá trị biên,Implemented
+BB-BVA-02,Cypress,BookSeats,Giá trị biên,Implemented
+BB-BVA-03,Playwright,BookSeats,Giá trị biên,Implemented
+BB-BVA-04,Cypress,BookSeats,Giá trị biên,Implemented
+BB-BVA-05,Playwright,BookSeats,Giá trị biên,Implemented
+BB-BVA-06,Playwright,BookSeats,Giá trị biên,Implemented
+BB-DT-01,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-DT-02,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-DT-03,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-DT-04,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-DT-05,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-DT-06,Katalon,Áp mã giảm giá,Bảng quyết định,Implemented
+BB-ST-01,Playwright,Thanh toán VNPay,Chuyển trạng thái,Implemented
+BB-ST-02,Playwright,Thanh toán VNPay,Chuyển trạng thái,Implemented
+BB-ST-03,Playwright,Thanh toán VNPay,Chuyển trạng thái,Implemented
+BB-ST-04,Playwright,Thanh toán VNPay,Chuyển trạng thái,Implemented
+BB-ST-05,Playwright,Thanh toán VNPay,Chuyển trạng thái,Implemented

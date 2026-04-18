@@ -1,0 +1,18 @@
+{
+  "name": "cinemas-blackbox-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selenium black-box login tests for CinemaS",
+  "scripts": {
+    "se:run": "cross-env SE_HEADLESS=true mocha \"tests/**/*.spec.js\" --timeout 90000",
+    "se:run:headed": "cross-env SE_HEADLESS=false mocha \"tests/**/*.spec.js\" --timeout 90000",
+    "se:run:slow": "cross-env SE_HEADLESS=false mocha \"tests/**/*.spec.js\" --timeout 120000"
+  },
+  "devDependencies": {
+    "chromedriver": "^147.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.6.1",
+    "mocha": "^10.8.2",
+    "selenium-webdriver": "^4.26.0"
+  }
+}

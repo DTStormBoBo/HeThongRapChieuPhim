@@ -1,0 +1,70 @@
+{
+  "paymentCases": [
+    {
+      "id": "BB-ST-01",
+      "feature": "Thanh toán VNPay",
+      "title": "Tạo liên kết thanh toán VNPay thành công",
+      "description": "Gọi API Payment/Create với hóa đơn pending hợp lệ",
+      "expected": {
+        "success": true,
+        "paymentUrlRequired": true
+      },
+      "report": {
+        "inputText": "Tạo hóa đơn pending rồi gọi Payment/Create",
+        "expectedText": "Hệ thống trả về liên kết thanh toán VNPay hợp lệ"
+      }
+    },
+    {
+      "id": "BB-ST-02",
+      "feature": "Thanh toán VNPay",
+      "title": "Callback VNPay thành công cập nhật hóa đơn đã thanh toán",
+      "description": "Gọi ReturnVnPay với chữ ký hợp lệ và mã phản hồi thành công",
+      "expected": {
+        "applyPromotionMessageIncludes": "Hóa đơn đã thanh toán."
+      },
+      "report": {
+        "inputText": "Callback VNPay hợp lệ với mã thành công",
+        "expectedText": "Hóa đơn được chuyển trạng thái đã thanh toán"
+      }
+    },
+    {
+      "id": "BB-ST-03",
+      "feature": "Thanh toán VNPay",
+      "title": "Callback VNPay sai chữ ký không được cập nhật đã thanh toán",
+      "description": "Gọi ReturnVnPay với chữ ký không hợp lệ",
+      "expected": {
+        "applyPromotionMessageIncludes": "Mã khuyến mãi không tồn tại."
+      },
+      "report": {
+        "inputText": "Callback VNPay với chữ ký không hợp lệ",
+        "expectedText": "Hóa đơn không bị chuyển sang trạng thái đã thanh toán"
+      }
+    },
+    {
+      "id": "BB-ST-04",
+      "feature": "Thanh toán VNPay",
+      "title": "Callback VNPay có response fail không được cập nhật đã thanh toán",
+      "description": "Gọi ReturnVnPay với chữ ký hợp lệ nhưng mã phản hồi thất bại",
+      "expected": {
+        "applyPromotionMessageIncludes": "Mã khuyến mãi không tồn tại."
+      },
+      "report": {
+        "inputText": "Callback VNPay hợp lệ nhưng mã phản hồi thất bại",
+        "expectedText": "Hóa đơn không bị chuyển sang trạng thái đã thanh toán"
+      }
+    },
+    {
+      "id": "BB-ST-05",
+      "feature": "Thanh toán VNPay",
+      "title": "Từ chối áp mã giảm giá khi hóa đơn đã thanh toán",
+      "description": "Sau callback thành công, thử áp mã khuyến mãi vào hóa đơn đã thanh toán",
+      "expected": {
+        "applyPromotionMessageIncludes": "Hóa đơn đã thanh toán."
+      },
+      "report": {
+        "inputText": "Dùng hóa đơn đã thanh toán và gọi ApplyPromotion",
+        "expectedText": "Hệ thống từ chối với thông báo hóa đơn đã thanh toán"
+      }
+    }
+  ]
+}

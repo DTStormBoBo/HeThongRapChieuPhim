@@ -1,0 +1,17 @@
+{
+  "name": "cinemas-blackbox-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright black-box tests for CinemaS",
+  "scripts": {
+    "pw:run": "playwright test",
+    "pw:run:headed": "playwright test --headed --project=chromium",
+    "pw:ui": "playwright test --ui",
+    "pw:debug": "playwright test --debug",
+    "pw:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "dotenv": "^16.6.1"
+  }
+}
